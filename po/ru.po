@@ -1,0 +1,131 @@
+# Russian translation for Groceries.
+# Copyright (C) 2026 Svyata
+# This file is distributed under the same license as the groceries package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: groceries 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 00:00+0000\n"
+"PO-Revision-Date: 2026-11-28 00:00+0000\n"
+"Last-Translator: Svyata <>\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgid "Groceries"
+msgstr "Продукты"
+
+msgid "Application center for Arch Linux"
+msgstr "Центр приложений для Arch Linux"
+
+msgid "Remove"
+msgstr "Удалить"
+
+msgid "Update"
+msgstr "Обновить"
+
+msgid "Install"
+msgstr "Установить"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Operation failed"
+msgstr "Не удалось выполнить операцию"
+
+msgid "Apps"
+msgstr "Приложения"
+
+msgid "System Apps"
+msgstr "Системные приложения"
+
+msgid "Software Updates"
+msgstr "Обновления программ"
+
+msgid "System Updates"
+msgstr "Обновления системы"
+
+msgid "Graphics"
+msgstr "Графика"
+
+msgid "Games"
+msgstr "Игры"
+
+msgid "Development"
+msgstr "Разработка"
+
+msgid "Utilities"
+msgstr "Утилиты"
+
+msgid "Science"
+msgstr "Наука"
+
+msgid "Multimedia"
+msgstr "Мультимедиа"
+
+msgid "Editor’s Choice"
+msgstr "Выбор редакции"
+
+msgid "New & Updated"
+msgstr "Новинки и обновления"
+
+msgid "Available Apps"
+msgstr "Доступные приложения"
+
+msgid "Up to date"
+msgstr "Всё обновлено"
+
+msgid "All your software is up to date."
+msgstr "Все ваши программы обновлены."
+
+msgid "No results"
+msgstr "Ничего не найдено"
+
+msgid "Try a different search term."
+msgstr "Попробуйте изменить запрос."
+
+msgid "About Groceries"
+msgstr "О программе «Продукты»"
+
+msgid "Quit"
+msgstr "Выход"
+
+msgid "Explore"
+msgstr "Обзор"
+
+msgid "Installed"
+msgstr "Установлено"
+
+msgid "Updates"
+msgstr "Обновления"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Search apps"
+msgstr "Поиск приложений"
+
+msgid "Main Menu"
+msgstr "Главное меню"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Details"
+msgstr "Подробности"
+
+msgid "Version"
+msgstr "Версия"
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "License"
+msgstr "Лицензия"
+
+msgid "Source"
+msgstr "Источник"

@@ -1,0 +1,13 @@
+[Unit]
+Description=Groceries package management daemon
+After=dbus.service
+ConditionPathExists=@DAEMON_EXEC@
+
+[Service]
+Type=dbus
+BusName=org.svyata.Groceries.Daemon
+ExecStart=@DAEMON_EXEC@
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<node>
+  <interface name="org.svyata.Groceries.Daemon">
+    <method name="Ping">
+      <arg type="s" name="response" direction="out"/>
+    </method>
+    <method name="GetVersion">
+      <arg type="s" name="version" direction="out"/>
+    </method>
+    <method name="Install">
+      <arg type="s" name="pkgname" direction="in"/>
+    </method>
+    <method name="Remove">
+      <arg type="s" name="pkgname" direction="in"/>
+    </method>
+    <method name="Update">
+      <arg type="s" name="pkgname" direction="in"/>
+    </method>
+    <signal name="Progress">
+      <arg type="s" name="operation"/>
+      <arg type="s" name="status"/>
+      <arg type="u" name="percent"/>
+    </signal>
+  </interface>
+</node>

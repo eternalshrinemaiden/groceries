@@ -1,0 +1,16 @@
+[Desktop Entry]
+Name=Groceries
+Name[ru]=Продукты
+GenericName=Application Center
+GenericName[ru]=Центр приложений
+Comment=Install and manage applications from repositories and Flatpak
+Comment[ru]=Установка и управление приложениями из репозиториев и Flatpak
+Type=Application
+Exec=groceries
+Icon=org.svyata.Groceries
+Terminal=false
+Categories=System;Settings;PackageManager;GTK;
+Keywords=package;software;store;flatpak;install;update;
+Keywords[ru]=пакет;программы;магазин;flatpak;установка;обновление;
+StartupNotify=true
+X-GNOME-UsesNotifications=true

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<components version="1.0" origin="groceries-test">
+  <component type="desktop-application">
+    <id>org.example.Hello</id>
+    <pkgname>hello</pkgname>
+    <name>Hello</name>
+    <summary>Say hello to the world</summary>
+    <description>
+      <p>Hello is a tiny demonstration application used to test AppStream matching.</p>
+    </description>
+    <project_license>GPL-3.0-or-later</project_license>
+    <launchable type="desktop-id">org.example.Hello.desktop</launchable>
+    <icon type="stock">org.example.Hello</icon>
+    <categories>
+      <category>Utility</category>
+    </categories>
+    <url type="homepage">https://example.org/hello</url>
+  </component>
+</components>

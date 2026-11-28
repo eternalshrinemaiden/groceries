@@ -1,0 +1,39 @@
+/* Groceries custom styles, mirroring classes used by GNOME Software. */
+
+flowboxchild {
+	padding: 0px;
+}
+
+/* Featured banner tiles live inside an AdwCarousel with a .card class. */
+.featured-tile {
+	all: unset;
+	padding: 0;
+	box-shadow: none;
+	color: @theme_fg_color;
+}
+
+.featured-tile label.title-1 {
+	margin-top: 6px;
+	margin-bottom: 6px;
+}
+
+/* Category tiles. */
+.category-tile {
+	min-width: 140px;
+	padding: 20px 10px;
+	font-weight: 900;
+	font-size: larger;
+}
+
+/* App list rows. */
+row.app > box.header {
+	border-spacing: 12px;
+}
+
+.app-row-origin-text {
+	font-size: smaller;
+}
+
+.version-arrow-label {
+	font-size: x-small;
+}

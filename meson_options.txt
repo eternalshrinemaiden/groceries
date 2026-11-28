@@ -1,0 +1,6 @@
+option('alpm', type: 'feature', value: 'auto',
+  description: 'Build the libalpm (Arch repositories) backend')
+option('flatpak', type: 'feature', value: 'auto',
+  description: 'Build the Flatpak backend')
+option('appstream', type: 'feature', value: 'auto',
+  description: 'Build AppStream metadata support')

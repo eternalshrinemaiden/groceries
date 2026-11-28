@@ -1,0 +1,4 @@
+src/main.c
+src/gs-application.c
+src/ui/gs-window.c
+src/ui/gs-app-tile.c

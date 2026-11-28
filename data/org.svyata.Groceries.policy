@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+
+  <vendor>Svyata</vendor>
+  <vendor_url>https://example.org/groceries</vendor_url>
+
+  <action id="org.svyata.Groceries.install">
+    <description>Install packages</description>
+    <description xml:lang="ru">Установка пакетов</description>
+    <message>Authentication is required to install software</message>
+    <message xml:lang="ru">Требуется подтверждение для установки программ</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+
+  <action id="org.svyata.Groceries.remove">
+    <description>Remove packages</description>
+    <description xml:lang="ru">Удаление пакетов</description>
+    <message>Authentication is required to remove software</message>
+    <message xml:lang="ru">Требуется подтверждение для удаления программ</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+
+  <action id="org.svyata.Groceries.update">
+    <description>Update packages</description>
+    <description xml:lang="ru">Обновление пакетов</description>
+    <message>Authentication is required to update software</message>
+    <message xml:lang="ru">Требуется подтверждение для обновления программ</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+
+  <action id="org.svyata.Groceries.refresh">
+    <description>Refresh package metadata</description>
+    <description xml:lang="ru">Обновление метаданных пакетов</description>
+    <message>Authentication is required to refresh software metadata</message>
+    <message xml:lang="ru">Требуется подтверждение для обновления метаданных</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+
+</policyconfig>

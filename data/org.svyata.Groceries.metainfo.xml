@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.svyata.Groceries</id>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Groceries</name>
+  <name xml:lang="ru">Продукты</name>
+
+  <summary>Application center for Arch Linux</summary>
+  <summary xml:lang="ru">Центр приложений для Arch Linux</summary>
+
+  <description>
+    <p>
+      Groceries is a fast application center for Arch Linux. It installs,
+      updates and removes packages from the official repositories using libalpm,
+      and manages Flatpak applications and runtimes.
+    </p>
+    <p xml:lang="ru">
+      Продукты — быстрый центр приложений для Arch Linux. Устанавливает,
+      обновляет и удаляет пакеты из официальных репозиториев через libalpm
+      и управляет приложениями и средами Flatpak.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">org.svyata.Groceries.desktop</launchable>
+
+  <url type="homepage">https://example.org/groceries</url>
+  <url type="bugtracker">https://example.org/groceries/issues</url>
+
+  <developer id="org.svyata">
+    <name>Svyata</name>
+  </developer>
+
+  <content_rating type="oars-1.1"/>
+
+  <categories>
+    <category>System</category>
+    <category>PackageManager</category>
+  </categories>
+
+  <keywords>
+    <keyword>package</keyword>
+    <keyword>software</keyword>
+    <keyword>store</keyword>
+    <keyword>flatpak</keyword>
+  </keywords>
+
+  <icon type="stock">org.svyata.Groceries</icon>
+
+  <releases>
+    <release version="0.1.0" date="2026-11-28">
+      <description>
+        <p>Initial development snapshot.</p>
+      </description>
+    </release>
+  </releases>
+</component>

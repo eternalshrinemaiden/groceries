@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.svyata.Groceries.Daemon
+Exec=@DAEMON_EXEC@
+User=root

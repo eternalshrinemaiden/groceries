@@ -1,0 +1,171 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the groceries package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: groceries\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 22:07+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/main.c:22 src/gs-application.c:55 src/ui/gs-window.c:1284
+#: src/ui/gs-window.c:1395
+msgid "Groceries"
+msgstr ""
+
+#: src/gs-application.c:60
+msgid "Application center for Arch Linux"
+msgstr ""
+
+#: src/ui/gs-window.c:194
+msgid "Remove"
+msgstr ""
+
+#: src/ui/gs-window.c:196
+msgid "Update"
+msgstr ""
+
+#: src/ui/gs-window.c:198
+msgid "Install"
+msgstr ""
+
+#: src/ui/gs-window.c:265 src/ui/gs-window.c:554
+msgid "Done"
+msgstr ""
+
+#: src/ui/gs-window.c:267 src/ui/gs-window.c:556
+msgid "Operation failed"
+msgstr ""
+
+#: src/ui/gs-window.c:366
+msgid "Description"
+msgstr ""
+
+#: src/ui/gs-window.c:373
+msgid "Details"
+msgstr ""
+
+#: src/ui/gs-window.c:376
+msgid "Version"
+msgstr ""
+
+#: src/ui/gs-window.c:381
+msgid "Size"
+msgstr ""
+
+#: src/ui/gs-window.c:385
+msgid "License"
+msgstr ""
+
+#: src/ui/gs-window.c:389
+msgid "Source"
+msgstr ""
+
+#: src/ui/gs-window.c:956
+msgid "Graphics"
+msgstr ""
+
+#: src/ui/gs-window.c:957
+msgid "Games"
+msgstr ""
+
+#: src/ui/gs-window.c:958
+msgid "Development"
+msgstr ""
+
+#: src/ui/gs-window.c:959
+msgid "Utilities"
+msgstr ""
+
+#: src/ui/gs-window.c:960
+msgid "Science"
+msgstr ""
+
+#: src/ui/gs-window.c:961
+msgid "Multimedia"
+msgstr ""
+
+#: src/ui/gs-window.c:1032
+msgid "Editor’s Choice"
+msgstr ""
+
+#: src/ui/gs-window.c:1034
+msgid "New & Updated"
+msgstr ""
+
+#: src/ui/gs-window.c:1036
+msgid "Available Apps"
+msgstr ""
+
+#: src/ui/gs-window.c:1061
+msgid "Apps"
+msgstr ""
+
+#: src/ui/gs-window.c:1075
+msgid "System Apps"
+msgstr ""
+
+#: src/ui/gs-window.c:1117
+msgid "Software Updates"
+msgstr ""
+
+#: src/ui/gs-window.c:1131
+msgid "System Updates"
+msgstr ""
+
+#: src/ui/gs-window.c:1149
+msgid "Up to date"
+msgstr ""
+
+#: src/ui/gs-window.c:1150
+msgid "All your software is up to date."
+msgstr ""
+
+#: src/ui/gs-window.c:1170
+msgid "No results"
+msgstr ""
+
+#: src/ui/gs-window.c:1171
+msgid "Try a different search term."
+msgstr ""
+
+#: src/ui/gs-window.c:1190
+msgid "About Groceries"
+msgstr ""
+
+#: src/ui/gs-window.c:1191
+msgid "Quit"
+msgstr ""
+
+#: src/ui/gs-window.c:1197
+msgid "Main Menu"
+msgstr ""
+
+#: src/ui/gs-window.c:1216
+msgid "Explore"
+msgstr ""
+
+#: src/ui/gs-window.c:1219
+msgid "Installed"
+msgstr ""
+
+#: src/ui/gs-window.c:1224
+msgid "Updates"
+msgstr ""
+
+#: src/ui/gs-window.c:1239
+msgid "Search"
+msgstr ""
+
+#: src/ui/gs-window.c:1259
+msgid "Search apps"
+msgstr ""
