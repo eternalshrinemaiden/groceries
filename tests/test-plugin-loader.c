@@ -17,11 +17,20 @@ typedef struct {
 	GObject parent_instance;
 	GsAppList *apps;
 	guint install_count;
+	gchar *source;
 } TestPlugin;
 
 typedef struct {
 	GObjectClass parent_class;
 } TestPluginClass;
+
+enum {
+	TP_PROP_0,
+	TP_PROP_SOURCE,
+	TP_N_PROPS
+};
+
+static GParamSpec *tp_props[TP_N_PROPS];
 
 static void test_plugin_iface_init (GsPluginInterface *iface);
 
@@ -76,7 +85,12 @@ test_plugin_install (GsPlugin *plugin, GsApp *app, GCancellable *cancellable, GE
 	TestPlugin *self = (TestPlugin *) plugin;
 
 	(void) cancellable;
-	(void) error;
+
+	if (g_strcmp0 (self->source, "flatpak") == 0) {
+		g_set_error_literal (error, GS_PLUGIN_ERROR, GS_PLUGIN_ERROR_FAILED,
+		                     "not available in any Flatpak remote");
+		return FALSE;
+	}
 
 	self->install_count++;
 	gs_app_set_state (app, GS_APP_STATE_INSTALLED);
@@ -98,14 +112,56 @@ test_plugin_finalize (GObject *object)
 	TestPlugin *self = (TestPlugin *) object;
 
 	g_clear_object (&self->apps);
+	g_free (self->source);
 
 	G_OBJECT_CLASS (test_plugin_parent_class)->finalize (object);
 }
 
 static void
+test_plugin_get_property (GObject *object, guint prop_id, GValue *value, GParamSpec *pspec)
+{
+	TestPlugin *self = (TestPlugin *) object;
+
+	switch (prop_id) {
+	case TP_PROP_SOURCE:
+		g_value_set_string (value, self->source);
+		break;
+	default:
+		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+		break;
+	}
+}
+
+static void
+test_plugin_set_property (GObject *object, guint prop_id, const GValue *value, GParamSpec *pspec)
+{
+	TestPlugin *self = (TestPlugin *) object;
+
+	switch (prop_id) {
+	case TP_PROP_SOURCE:
+		g_free (self->source);
+		self->source = g_value_dup_string (value);
+		break;
+	default:
+		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+		break;
+	}
+}
+
+static void
 test_plugin_class_init (TestPluginClass *klass)
 {
-	G_OBJECT_CLASS (klass)->finalize = test_plugin_finalize;
+	GObjectClass *object_class = G_OBJECT_CLASS (klass);
+
+	object_class->finalize = test_plugin_finalize;
+	object_class->get_property = test_plugin_get_property;
+	object_class->set_property = test_plugin_set_property;
+
+	tp_props[TP_PROP_SOURCE] =
+		g_param_spec_string ("source", NULL, NULL, NULL,
+		                     G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
+
+	g_object_class_install_properties (object_class, TP_N_PROPS, tp_props);
 }
 
 static void
@@ -115,9 +171,9 @@ test_plugin_init (TestPlugin *self)
 }
 
 static TestPlugin *
-test_plugin_new (void)
+test_plugin_new (const gchar *source)
 {
-	return g_object_new (test_plugin_get_type (), NULL);
+	return g_object_new (test_plugin_get_type (), "source", source, NULL);
 }
 
 static void
@@ -247,8 +303,8 @@ static void
 test_loader_aggregation (void)
 {
 	g_autoptr (GsPluginLoader) loader = gs_plugin_loader_new ();
-	g_autoptr (TestPlugin) p1 = test_plugin_new ();
-	g_autoptr (TestPlugin) p2 = test_plugin_new ();
+	g_autoptr (TestPlugin) p1 = test_plugin_new ("system");
+	g_autoptr (TestPlugin) p2 = test_plugin_new ("system");
 	g_autoptr (GsAppList) list = NULL;
 
 	test_plugin_add (p1, "one", "One", "system");
@@ -269,7 +325,7 @@ static void
 test_loader_updates (void)
 {
 	g_autoptr (GsPluginLoader) loader = gs_plugin_loader_new ();
-	g_autoptr (TestPlugin) p1 = test_plugin_new ();
+	g_autoptr (TestPlugin) p1 = test_plugin_new ("system");
 	g_autoptr (GsAppList) list = NULL;
 
 	test_plugin_add (p1, "one", "One", "system");
@@ -283,7 +339,7 @@ static void
 test_loader_search (void)
 {
 	g_autoptr (GsPluginLoader) loader = gs_plugin_loader_new ();
-	g_autoptr (TestPlugin) p1 = test_plugin_new ();
+	g_autoptr (TestPlugin) p1 = test_plugin_new ("system");
 	g_autoptr (GsAppList) result = NULL;
 
 	test_plugin_add (p1, "calculator", "Calculator", "system");
@@ -295,26 +351,66 @@ test_loader_search (void)
 	g_assert_cmpstr (gs_app_get_id (gs_app_list_get (result, 0)), ==, "calculator");
 }
 
-static void
-test_loader_install (void)
+static gboolean
+run_install (GsPluginLoader *loader, GsApp *app, GError **error)
 {
-	g_autoptr (GsPluginLoader) loader = gs_plugin_loader_new ();
-	g_autoptr (TestPlugin) p1 = test_plugin_new ();
-	g_autoptr (GsApp) app = gs_app_new ("org.example.App");
 	InstallState state = { 0 };
-
-	gs_app_set_source (app, "system");
-	gs_plugin_loader_add_plugin (loader, GS_PLUGIN (p1));
 
 	state.loop = g_main_loop_new (NULL, FALSE);
 	gs_plugin_loader_install_async (loader, app, NULL, on_install_ready, &state);
 	g_main_loop_run (state.loop);
 	g_main_loop_unref (state.loop);
 
-	g_assert_no_error (state.error);
-	g_assert_true (state.ok);
+	if (state.error != NULL)
+		g_propagate_error (error, g_steal_pointer (&state.error));
+
+	return state.ok;
+}
+
+static void
+test_loader_install (void)
+{
+	g_autoptr (GsPluginLoader) loader = gs_plugin_loader_new ();
+	g_autoptr (TestPlugin) p1 = test_plugin_new ("system");
+	g_autoptr (GsApp) app = gs_app_new ("org.example.App");
+	g_autoptr (GError) error = NULL;
+	gboolean ok;
+
+	gs_app_set_source (app, "system");
+	gs_plugin_loader_add_plugin (loader, GS_PLUGIN (p1));
+
+	ok = run_install (loader, app, &error);
+
+	g_assert_no_error (error);
+	g_assert_true (ok);
 	g_assert_cmpint (gs_app_get_state (app), ==, GS_APP_STATE_INSTALLED);
 	g_assert_cmpuint (p1->install_count, ==, 1);
+}
+
+static void
+test_loader_dispatch (void)
+{
+	g_autoptr (GsPluginLoader) loader = gs_plugin_loader_new ();
+	g_autoptr (TestPlugin) p_flat = test_plugin_new ("flatpak");
+	g_autoptr (TestPlugin) p_sys = test_plugin_new ("system");
+	g_autoptr (GsApp) app = gs_app_new ("hello");
+	g_autoptr (GError) error = NULL;
+	gboolean ok;
+
+	gs_app_set_source (app, "system");
+
+	/* The flatpak plugin is added first; without source dispatch its
+	 * "not available in any Flatpak remote" error would be reported. */
+	gs_plugin_loader_add_plugin (loader, GS_PLUGIN (p_flat));
+	gs_plugin_loader_add_plugin (loader, GS_PLUGIN (p_sys));
+
+	ok = run_install (loader, app, &error);
+
+	g_assert_no_error (error);
+	g_assert_true (ok);
+	g_assert_cmpint (gs_app_get_state (app), ==, GS_APP_STATE_INSTALLED);
+	g_assert_cmpuint (p_sys->install_count, ==, 1);
+	g_assert_cmpuint (p_flat->install_count, ==, 0);
 }
 
 int
@@ -326,6 +422,7 @@ main (int argc, char *argv[])
 	g_test_add_func ("/plugin-loader/updates", test_loader_updates);
 	g_test_add_func ("/plugin-loader/search", test_loader_search);
 	g_test_add_func ("/plugin-loader/install", test_loader_install);
+	g_test_add_func ("/plugin-loader/dispatch", test_loader_dispatch);
 
 	return g_test_run ();
 }

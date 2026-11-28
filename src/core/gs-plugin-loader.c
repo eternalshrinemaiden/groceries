@@ -16,6 +16,10 @@ struct _GsPluginLoader
 
 G_DEFINE_TYPE (GsPluginLoader, gs_plugin_loader, G_TYPE_OBJECT)
 
+/* libalpm and libflatpak are not safe to use concurrently, so all backend
+ * work is serialised through this mutex. */
+static GMutex gs_backend_mutex;
+
 static void
 gs_plugin_loader_finalize (GObject *object)
 {
@@ -71,6 +75,7 @@ gs_plugin_loader_setup_thread (GTask        *task,
                                GCancellable *cancellable)
 {
 	GsPluginLoader *self = GS_PLUGIN_LOADER (source_object);
+	g_autoptr (GMutexLocker) backend_locker = g_mutex_locker_new (&gs_backend_mutex);
 	g_autoptr (GError) first_error = NULL;
 	guint i;
 
@@ -127,6 +132,7 @@ gs_plugin_loader_list_installed_thread (GTask        *task,
                                         GCancellable *cancellable)
 {
 	GsPluginLoader *self = GS_PLUGIN_LOADER (source_object);
+	g_autoptr (GMutexLocker) backend_locker = g_mutex_locker_new (&gs_backend_mutex);
 	g_autoptr (GsAppList) result = gs_app_list_new ();
 	g_autoptr (GError) first_error = NULL;
 	guint i;
@@ -188,6 +194,7 @@ gs_plugin_loader_list_updates_thread (GTask        *task,
                                       GCancellable *cancellable)
 {
 	GsPluginLoader *self = GS_PLUGIN_LOADER (source_object);
+	g_autoptr (GMutexLocker) backend_locker = g_mutex_locker_new (&gs_backend_mutex);
 	g_autoptr (GsAppList) result = gs_app_list_new ();
 	g_autoptr (GError) first_error = NULL;
 	guint i;
@@ -249,6 +256,7 @@ gs_plugin_loader_search_thread (GTask        *task,
                                 GCancellable *cancellable)
 {
 	GsPluginLoader *self = GS_PLUGIN_LOADER (source_object);
+	g_autoptr (GMutexLocker) backend_locker = g_mutex_locker_new (&gs_backend_mutex);
 	const gchar *term = task_data;
 	g_autoptr (GsAppList) result = gs_app_list_new ();
 	g_autoptr (GError) first_error = NULL;
@@ -322,6 +330,28 @@ app_action_data_free (gpointer data)
 	g_free (ad);
 }
 
+static GsPlugin *
+gs_plugin_loader_plugin_for_source (GsPluginLoader *self, const gchar *source)
+{
+	guint i;
+
+	if (source == NULL)
+		return NULL;
+
+	for (i = 0; i < self->plugins->len; i++) {
+		GsPlugin *plugin = g_ptr_array_index (self->plugins, i);
+		g_autofree gchar *plugin_source = NULL;
+
+		if (g_object_class_find_property (G_OBJECT_GET_CLASS (plugin), "source") == NULL)
+			continue;
+		g_object_get (plugin, "source", &plugin_source, NULL);
+		if (g_strcmp0 (plugin_source, source) == 0)
+			return plugin;
+	}
+
+	return NULL;
+}
+
 static void
 gs_plugin_loader_app_action_thread (GTask        *task,
                                     gpointer      source_object,
@@ -329,10 +359,31 @@ gs_plugin_loader_app_action_thread (GTask        *task,
                                     GCancellable *cancellable)
 {
 	GsPluginLoader *self = GS_PLUGIN_LOADER (source_object);
+	g_autoptr (GMutexLocker) backend_locker = g_mutex_locker_new (&gs_backend_mutex);
 	AppActionData *ad = task_data;
 	g_autoptr (GError) first_error = NULL;
 	gboolean any_success = FALSE;
+	GsPlugin *target;
 	guint i;
+
+	/* Dispatch to the plugin that owns this app's source (system -> ALPM,
+	 * flatpak/flatpak-system -> the matching Flatpak installation). */
+	target = gs_plugin_loader_plugin_for_source (self, gs_app_get_source (ad->app));
+	if (target != NULL) {
+		g_autoptr (GError) error = NULL;
+
+		if (ad->func (target, ad->app, cancellable, &error)) {
+			g_task_return_boolean (task, TRUE);
+			return;
+		}
+		if (error != NULL) {
+			g_task_return_error (task, g_steal_pointer (&error));
+			return;
+		}
+		g_task_return_new_error (task, GS_PLUGIN_ERROR, GS_PLUGIN_ERROR_NOT_SUPPORTED,
+		                         "operation not supported");
+		return;
+	}
 
 	for (i = 0; i < self->plugins->len; i++) {
 		GsPlugin *plugin = g_ptr_array_index (self->plugins, i);

@@ -288,6 +288,35 @@ on_action_clicked (GtkButton *button, gpointer user_data)
 	}
 }
 
+/* AppStream descriptions are HTML-ish; AdwActionRow subtitles are parsed as
+ * Pango markup, so strip tags and escape the remainder. */
+static gchar *
+plain_text_from_html (const gchar *text)
+{
+	GString *out;
+	gboolean in_tag = FALSE;
+	const gchar *p;
+
+	if (text == NULL)
+		return NULL;
+
+	out = g_string_new (NULL);
+	for (p = text; *p != '\0'; p++) {
+		if (*p == '<') {
+			in_tag = TRUE;
+			continue;
+		}
+		if (*p == '>') {
+			in_tag = FALSE;
+			continue;
+		}
+		if (!in_tag)
+			g_string_append_c (out, (*p == '\n' || *p == '\t') ? ' ' : *p);
+	}
+
+	return g_string_free (out, FALSE);
+}
+
 static AdwActionRow *
 details_row_new (const gchar *title, const gchar *subtitle)
 {
@@ -348,10 +377,13 @@ make_details_page (GsWindow *self, GsApp *app)
 	gtk_box_append (GTK_BOX (content), self->details_spinner);
 
 	if (description != NULL) {
+		g_autofree gchar *stripped = plain_text_from_html (description);
+		g_autofree gchar *escaped = g_markup_escape_text (stripped, -1);
+
 		group = adw_preferences_group_new ();
 		adw_preferences_group_set_title (ADW_PREFERENCES_GROUP (group), _("Description"));
 		adw_preferences_group_add (ADW_PREFERENCES_GROUP (group),
-		                           GTK_WIDGET (details_row_new (NULL, description)));
+		                           GTK_WIDGET (details_row_new (NULL, escaped)));
 		gtk_box_append (GTK_BOX (content), group);
 	}
 
@@ -989,7 +1021,7 @@ make_overview_page (GsWindow *self)
 		const gchar *category;
 	} categories[] = {
 		{ N_("Graphics"),    "applications-graphics-symbolic",    "Graphics" },
-		{ N_("Games"),       "applications-games-symbolic",       "Games" },
+		{ N_("Games"),       "applications-games-symbolic",       "Game" },
 		{ N_("Development"), "applications-engineering-symbolic", "Development" },
 		{ N_("Utilities"),   "applications-utilities-symbolic",   "Utility" },
 		{ N_("Science"),     "applications-science-symbolic",     "Science" },
@@ -1382,9 +1414,18 @@ build_ui (GsWindow *self)
 	}
 
 	/* narrow breakpoint reveals the switcher bar */
-	breakpoint = adw_breakpoint_new (adw_breakpoint_condition_parse ("max-width: 550sp"));
-	adw_breakpoint_add_setters (breakpoint, G_OBJECT (self->switcher_bar), "reveal", TRUE, NULL);
-	adw_application_window_add_breakpoint (ADW_APPLICATION_WINDOW (self), breakpoint);
+	{
+		g_autoptr (AdwBreakpointCondition) condition =
+			adw_breakpoint_condition_parse ("max-width: 550sp");
+
+		if (condition != NULL) {
+			breakpoint = adw_breakpoint_new (condition);
+			adw_breakpoint_add_setters (breakpoint, G_OBJECT (self->switcher_bar),
+			                            "reveal", TRUE, NULL);
+			adw_application_window_add_breakpoint (ADW_APPLICATION_WINDOW (self),
+			                                       breakpoint);
+		}
+	}
 }
 
 /* ---- GObject plumbing ---------------------------------------------------- */
