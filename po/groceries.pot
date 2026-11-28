@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: groceries\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:07+0300\n"
+"POT-Creation-Date: 2026-11-28 23:07+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,8 +17,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/main.c:22 src/gs-application.c:55 src/ui/gs-window.c:1284
-#: src/ui/gs-window.c:1395
+#: src/main.c:22 src/gs-application.c:55 src/ui/gs-window.c:1400
+#: src/ui/gs-window.c:1527
 msgid "Groceries"
 msgstr ""
 
@@ -26,146 +26,151 @@ msgstr ""
 msgid "Application center for Arch Linux"
 msgstr ""
 
-#: src/ui/gs-window.c:194
+#: src/ui/gs-window.c:180
 msgid "Remove"
 msgstr ""
 
-#: src/ui/gs-window.c:196
+#: src/ui/gs-window.c:182
 msgid "Update"
 msgstr ""
 
-#: src/ui/gs-window.c:198
+#: src/ui/gs-window.c:184
 msgid "Install"
 msgstr ""
 
-#: src/ui/gs-window.c:265 src/ui/gs-window.c:554
+#: src/ui/gs-window.c:251 src/ui/gs-window.c:572
 msgid "Done"
 msgstr ""
 
-#: src/ui/gs-window.c:267 src/ui/gs-window.c:556
+#: src/ui/gs-window.c:253 src/ui/gs-window.c:574
 msgid "Operation failed"
 msgstr ""
 
-#: src/ui/gs-window.c:366
+#: src/ui/gs-window.c:384
 msgid "Description"
 msgstr ""
 
-#: src/ui/gs-window.c:373
+#: src/ui/gs-window.c:391
 msgid "Details"
 msgstr ""
 
-#: src/ui/gs-window.c:376
+#: src/ui/gs-window.c:394
 msgid "Version"
 msgstr ""
 
-#: src/ui/gs-window.c:381
+#: src/ui/gs-window.c:399
 msgid "Size"
 msgstr ""
 
-#: src/ui/gs-window.c:385
+#: src/ui/gs-window.c:403
 msgid "License"
 msgstr ""
 
-#: src/ui/gs-window.c:389
+#: src/ui/gs-window.c:407
 msgid "Source"
 msgstr ""
 
-#: src/ui/gs-window.c:956
+#: src/ui/gs-window.c:1023
 msgid "Graphics"
 msgstr ""
 
-#: src/ui/gs-window.c:957
+#: src/ui/gs-window.c:1024
 msgid "Games"
 msgstr ""
 
-#: src/ui/gs-window.c:958
+#: src/ui/gs-window.c:1025
 msgid "Development"
 msgstr ""
 
-#: src/ui/gs-window.c:959
+#: src/ui/gs-window.c:1026
 msgid "Utilities"
 msgstr ""
 
-#: src/ui/gs-window.c:960
+#: src/ui/gs-window.c:1027
 msgid "Science"
 msgstr ""
 
-#: src/ui/gs-window.c:961
+#: src/ui/gs-window.c:1028
 msgid "Multimedia"
 msgstr ""
 
-#: src/ui/gs-window.c:1032
+#: src/ui/gs-window.c:1099
 msgid "Editor’s Choice"
 msgstr ""
 
-#: src/ui/gs-window.c:1034
+#: src/ui/gs-window.c:1101
 msgid "New & Updated"
 msgstr ""
 
-#: src/ui/gs-window.c:1036
+#: src/ui/gs-window.c:1103
 msgid "Available Apps"
 msgstr ""
 
-#: src/ui/gs-window.c:1061
+#: src/ui/gs-window.c:1128
 msgid "Apps"
 msgstr ""
 
-#: src/ui/gs-window.c:1075
+#: src/ui/gs-window.c:1142
 msgid "System Apps"
 msgstr ""
 
-#: src/ui/gs-window.c:1117
+#: src/ui/gs-window.c:1184
 msgid "Software Updates"
 msgstr ""
 
-#: src/ui/gs-window.c:1131
+#: src/ui/gs-window.c:1198
 msgid "System Updates"
 msgstr ""
 
-#: src/ui/gs-window.c:1149
+#: src/ui/gs-window.c:1216
 msgid "Up to date"
 msgstr ""
 
-#: src/ui/gs-window.c:1150
+#: src/ui/gs-window.c:1217
 msgid "All your software is up to date."
 msgstr ""
 
-#: src/ui/gs-window.c:1170
+#: src/ui/gs-window.c:1237
 msgid "No results"
 msgstr ""
 
-#: src/ui/gs-window.c:1171
+#: src/ui/gs-window.c:1238
 msgid "Try a different search term."
 msgstr ""
 
-#: src/ui/gs-window.c:1190
+#: src/ui/gs-window.c:1302
 msgid "About Groceries"
 msgstr ""
 
-#: src/ui/gs-window.c:1191
+#: src/ui/gs-window.c:1303
 msgid "Quit"
 msgstr ""
 
-#: src/ui/gs-window.c:1197
+#: src/ui/gs-window.c:1309 src/ui/gs-window.c:1311
 msgid "Main Menu"
 msgstr ""
 
-#: src/ui/gs-window.c:1216
+#: src/ui/gs-window.c:1330
 msgid "Explore"
 msgstr ""
 
-#: src/ui/gs-window.c:1219
+#: src/ui/gs-window.c:1333
 msgid "Installed"
 msgstr ""
 
-#: src/ui/gs-window.c:1224
+#: src/ui/gs-window.c:1338
 msgid "Updates"
 msgstr ""
 
-#: src/ui/gs-window.c:1239
+#: src/ui/gs-window.c:1353 src/ui/gs-window.c:1355
 msgid "Search"
 msgstr ""
 
-#: src/ui/gs-window.c:1259
+#: src/ui/gs-window.c:1375
 msgid "Search apps"
+msgstr ""
+
+#: src/ui/gs-app-tile.c:202
+msgctxt "Single app"
+msgid "Installed"
 msgstr ""

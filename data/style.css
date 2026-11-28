@@ -17,6 +17,16 @@ flowboxchild {
 	margin-bottom: 6px;
 }
 
+/* Coloured feature-tile backgrounds, chosen deterministically per app. */
+.featured-tile.color-0 { background-image: linear-gradient(180deg, #3584e4 0%, #1c71d8 100%); color: #ffffff; }
+.featured-tile.color-1 { background-image: linear-gradient(180deg, #e66100 0%, #c64600 100%); color: #ffffff; }
+.featured-tile.color-2 { background-image: linear-gradient(180deg, #2ec27e 0%, #26a269 100%); color: #ffffff; }
+.featured-tile.color-3 { background-image: linear-gradient(180deg, #9141ac 0%, #813d9c 100%); color: #ffffff; }
+.featured-tile.color-4 { background-image: linear-gradient(180deg, #c01c28 0%, #a51d2d 100%); color: #ffffff; }
+.featured-tile.color-5 { background-image: linear-gradient(180deg, #986a44 0%, #865e3c 100%); color: #ffffff; }
+.featured-tile.color-6 { background-image: linear-gradient(180deg, #5e5c64 0%, #3d3846 100%); color: #ffffff; }
+.featured-tile.color-7 { background-image: linear-gradient(180deg, #26a269 0%, #1a5fb4 100%); color: #ffffff; }
+
 /* Category tiles. */
 .category-tile {
 	min-width: 140px;

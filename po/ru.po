@@ -100,6 +100,10 @@ msgstr "Обзор"
 msgid "Installed"
 msgstr "Установлено"
 
+msgctxt "Single app"
+msgid "Installed"
+msgstr "Установлено"
+
 msgid "Updates"
 msgstr "Обновления"
 
